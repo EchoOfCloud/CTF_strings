@@ -1,0 +1,132 @@
+# --- 1. Flag 匹配规则 (flag_rules) ---
+# 每个规则定义一个 Flag 前缀，例如 "flag"、"wdctf"、"nssctf"。
+# 你可以分别开启或关闭不同编码形式的匹配模式。
+# 支持以下四种编码形式：
+#   - plaintext : 明文，如 flag{xxxx}
+#   - base64    : Base64 编码，如 ZmxhZ3t4eHh4fQ==
+#   - hex_curly : 十六进制 + 花括号形式，如 666c61677b7878787d
+#   - hex_plain : 纯十六进制形式，如 666c6167
+
+flag_rules:
+  - prefix: "flag"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "FLAG"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "f14"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "f1a"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "CTF"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+
+  - prefix: "ctf"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+
+  - prefix: "102,108"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+
+  - prefix: "102 108"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "Zmxh"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "P@s"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "p@s"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+  - prefix: "0rd"
+    variants:
+      plaintext: true
+      base64: true
+      hex_curly: true
+      hex_plain: true
+
+# --- 2. 扫描器全局设置 (Scanner Settings) ---
+# 你可以通过以下参数调整扫描速度与显示效果。
+
+scan_cooldown: 1         # 同一文件的最小重复扫描间隔 (秒)
+max_file_size_mb: 10000   # 最大扫描文件大小 (单位: MB)
+context_bytes: 40         # Flag 命中结果上下文展示字节数
+
+# --- 3. 行数据搜索规则 (Line Search Rules) ---
+# 用于搜索同时包含多个指定字符串的行数据
+line_search_rules:
+  - name: "包含 - 和 }"
+    includes: ["-", "}"]
+  - name: "包含 CTF{ 和 - 和 }"
+    includes: ["CTF{", "-", "}"]
+  - name: "包含 key 和 。"
+    includes: ["key", "。"]
+  - name: "包含 P 和 w 和 d"
+    includes: ["P", "w", "d"]
+  - name: "包含 p 和 w 和 d"
+    includes: ["p", "w", "d"]
+  - name: "包含 p 和 rd"
+    includes: ["p", "rd"]
+
+# --- 4. 白名单配置 (Whitelist) ---
+# 白名单文件和目录不会被扫描
+whitelist:
+  # 白名单目录
+  directories:
+    - "data"
+  # 白名单文件
+  files:
+    - "config.yml"
+    - "CTF_string.py"
+    - "readme.md"
+    - "requirements.txt"
+
+# --- 5. 敏感信息识别配置 (Sensitive Info Detection) ---
+# 开启或关闭敏感信息识别功能
+sensitive_info:
+  # 身份证号识别
+  id_card: true
+  # 手机号识别
+  phone: true
+  # IP地址识别
+  ip: true
+

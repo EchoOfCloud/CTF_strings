@@ -1,0 +1,4 @@
+pyyaml
+watchdog
+openpyxl
+python-docx

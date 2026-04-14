@@ -1,0 +1,3 @@
+flag{test_flag_123}
+ctf{another_flag_456}
+FLAG{uppercase_flag_789}
